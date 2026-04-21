@@ -2,11 +2,7 @@
 assets/tnd.jpg
 assets/f3.jpg
 assets/duy.png
-assets/duy.jpg
 
-# Keep generated assets that are not private (optional, but keep for demo)
-# !assets/hero_bg.png
-# !assets/cake.png
 
 # Folder for public assets (can be committed)
 # public/
