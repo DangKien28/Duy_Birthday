@@ -1,38 +1,16 @@
-// YouTube Iframe API setup
-let player;
-function onYouTubeIframeAPIReady() {
-    player = new YT.Player('youtube-player', {
-        height: '0',
-        width: '0',
-        videoId: 'S7KA4tQ483o', // HieuThuHai - Happy Birthday
-        playerVars: {
-            'autoplay': 0,
-            'controls': 0,
-            'showinfo': 0,
-            'rel': 0,
-            'loop': 1,
-            'playlist': 'S7KA4tQ483o'
-        },
-        events: {
-            'onReady': onPlayerReady
-        }
-    });
-}
-
-function onPlayerReady(event) {
-    console.log("Music Ready");
-}
-
+// Audio control integration
+const audio = document.getElementById('birthday-audio');
 let isPlaying = false;
+
 function toggleMusic() {
-    if (!player) return;
+    if (!audio) return;
     
     const musicBtn = document.getElementById('music-btn');
     if (isPlaying) {
-        player.pauseVideo();
+        audio.pause();
         musicBtn.classList.remove('music-playing');
     } else {
-        player.playVideo();
+        audio.play().catch(e => console.error("Audio play failed:", e));
         musicBtn.classList.add('music-playing');
     }
     isPlaying = !isPlaying;
@@ -57,11 +35,16 @@ document.addEventListener('DOMContentLoaded', () => {
             fireConfetti();
             
             // Start Music
-            if (player && player.playVideo) {
-                player.playVideo();
-                isPlaying = true;
-                musicBtn.style.display = 'flex';
-                musicBtn.classList.add('music-playing');
+            if (audio) {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    musicBtn.style.display = 'flex';
+                    musicBtn.classList.add('music-playing');
+                }).catch(e => {
+                    console.log("Auto-play blocked, user need to toggle manually:", e);
+                    // Show button anyway so user can click
+                    musicBtn.style.display = 'flex';
+                });
             }
 
             // Start scroll observer
