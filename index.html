@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Sinh Nhật Trịnh Ngọc Duy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-gradient"></div>
+    <div class="medical-icons-bg" id="icons-bg"></div>
+
+    <main>
+        <!-- Welcome Section -->
+        <section id="welcome" class="section active">
+            <div class="glass-card welcome-card">
+                <div class="pulse-container">
+                    <div class="heart-pulse"></div>
+                    <svg class="med-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                    </svg>
+                </div>
+                <h1>Chào Duy,</h1>
+                <p>Một món quà đặc biệt đang chờ chẩn đoán...</p>
+                <button id="open-btn" class="btn-primary">Mở Đơn Thuốc Hạnh Phúc</button>
+            </div>
+        </section>
+
+        <!-- Main Content Section (Hidden initially) -->
+        <section id="content" class="section">
+            <div class="container">
+                <!-- Hero Section -->
+                <div class="hero-grid">
+                    <div class="hero-image-container">
+                        <!-- Thay link dưới đây bằng link Direct của tnd.jpg từ Imgur/Cloudinary -->
+                        <img src="https://your-image-host.com/tnd.jpg" alt="Trịnh Ngọc Duy" class="hero-img main-profile">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="greeting-text">
+                        <h2 class="animate-reveal">Happy Birthday!</h2>
+                        <h3 class="name-reveal">Trịnh Ngọc Duy</h3>
+                        <div class="status-badge">Diagnosis: Overwhelming Joy</div>
+                    </div>
+                </div>
+
+                <!-- Message Card -->
+                <div class="glass-card message-card animate-up">
+                    <div class="prescription-header">
+                        <div class="rx-symbol">℞</div>
+                        <div class="rx-details">
+                            <span>Bệnh nhân: Trịnh Ngọc Duy</span>
+                            <span>Người kê đơn: Tkien</span>
+                        </div>
+                    </div>
+                    <hr>
+                    <p class="birthday-message">
+                        "Chúc ông cháu thêm tuổi mới sẽ trưởng thành nhiều hơn nhưng không cần cố gắng quá đâu nhé, tuổi trẻ không cố thì bao giờ cố, nhưng đừng quá cố:))). Vẫn mong Duy sẽ có kết quả tốt và luôn mạnh khỏe, tinh thần+tâm trạng luôn tốt (đừng ép buộc bản thân quá nhé). Chúc em tình yêu tình báo ổn thỏa:)))))"
+                    </p>
+                    <div class="signature">Thân, Tkien.</div>
+                </div>
+
+                <!-- Photo Gallery -->
+                <div class="gallery-grid">
+                    <div class="gallery-item animate-up" style="--delay: 0.2s">
+                        <!-- Thay link dưới đây bằng link Direct của f3.jpg -->
+                        <img src="https://your-image-host.com/f3.jpg" alt="Kỷ niệm 1" class="gallery-img">
+                    </div>
+                    <div class="gallery-item animate-up" style="--delay: 0.4s">
+                        <!-- Thay link dưới đây bằng link Direct của duy.png -->
+                        <img src="https://your-image-host.com/duy.png" alt="Kỷ niệm 2" class="gallery-img">
+                    </div>
+                    <div class="gallery-item cake-card animate-up" style="--delay: 0.6s">
+                        <!-- cake.png là ảnh hệ thống tạo, bạn có thể giữ nguyên hoặc thay nếu muốn -->
+                        <img src="assets/cake.png" alt="Birthday Cake" class="gallery-img">
+                    </div>
+                </div>
+
+                <!-- Interactive Quote -->
+                <div class="quote-section">
+                    <p class="medical-quote">"Sức khỏe là một trạng thái hoàn toàn thoải mái về thể chất, tinh thần và xã hội..." - WHO</p>
+                    <p class="custom-quote">Và hạnh phúc là khi thấy Duy cười! 🎉</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Audio Player (Hidden YouTube Embed) -->
+    <div id="player-container" style="display:none">
+        <div id="youtube-player"></div>
+    </div>
+
+    <!-- Floating UI -->
+    <div class="music-control" id="music-btn" style="display:none">
+        <div class="equalizer">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
